@@ -1,0 +1,30 @@
+# Python environments and generated files
+.venv/
+.venv-*/
+__pycache__/
+*.py[cod]
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Build and packaging output
+build/
+dist/
+*.spec
+
+# Local data and logs
+*.log
+*.tmp
+
+# Local/editor files
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini
+
+# Stale generated manifest; no release-generation workflow currently uses it.
+SHA256SUMS.json
+
+# Duplicate of the gesture illustration shown in README.md.
+AirHand gesture guide-2.png

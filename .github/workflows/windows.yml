@@ -1,0 +1,21 @@
+name: Windows validation
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  verify-and-build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.15.0'
+          architecture: x64
+      - run: python -m pip install --require-hashes --only-binary=:all: -r requirements-win-lock.txt
+      - run: python -m pip check
+      - run: python -m unittest discover -s tests -v
+      - run: python -m airhand.diagnostics --model-test
+      - run: python tools/ui_smoke.py
+      - run: python tools/build_windows.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AirHand-Windows-candidate
+          path: dist/AirHand/
